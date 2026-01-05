@@ -3,7 +3,7 @@ import { roles } from '../schema/role';
 import { roleAccess } from '../schema/roleAccess';
 import { eq, and } from 'drizzle-orm';
 
-export async function createRole(name: string, description?: string) {
+export async function createRole(name: string, description: string = '') {
   const [role] = await db
     .insert(roles)
     .values({ name, description })

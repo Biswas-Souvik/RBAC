@@ -5,24 +5,52 @@ import { createAccess } from './access.utils';
 import { assignRoleToUser } from './user.utils';
 import { assignAccessToRole } from './role.utils';
 
-async function seed() {
-  const user = await createUser('Souvik', 'souvik@example.com');
+async function create() {
+  const users = [
+    ['Souvik', 'souvik@example.com'],
+    ['Naveen P', 'naveenp@example.com'],
+    ['Naveen G', 'naveeng@example.com'],
+  ];
+  const newUsers = [];
+  for (const [name, email] of users) {
+    const newUser = await createUser(name, email);
+    newUsers.push(newUser);
+    console.log('Created User: ', newUser);
+  }
 
-  const adminRole = await createRole('admin', 'Full access');
-  const devRole = await createRole('developer', 'Lambda + S3 access');
+  const roles = ['admin', 'dev', 'finance'];
+  const newRoles = [];
 
-  const lambdaInvoke = await createAccess('lambda:InvokeFunction');
-  const s3Put = await createAccess('s3:PutObject');
+  for (const role of roles) {
+    const newRole = await createRole(role);
+    newRoles.push(newRole);
+    console.log('Created Role: ', newRole);
+  }
+
+  const accesses = ['lambda:InvokeFunction', 's3:PutObject'];
+  const newAccesses = [];
+  for (const access of accesses) {
+    const newAccess = await createAccess(access);
+    newAccesses.push(newAccess);
+    console.log('Created Access: ', newAccess);
+  }
+
+  const adminRole = newRoles[0];
+  const devRole = newRoles[1];
+
+  const lambdaInvoke = newAccesses[0];
+  const s3Put = newAccesses[1];
+
+  const souvikUser = newUsers[0];
 
   await assignAccessToRole(adminRole.id, lambdaInvoke.id);
   await assignAccessToRole(adminRole.id, s3Put.id);
 
   await assignAccessToRole(devRole.id, lambdaInvoke.id);
 
-  await assignRoleToUser(user.id, adminRole.id);
+  await assignRoleToUser(souvikUser.id, adminRole.id);
 
-  console.log('✅ Seed completed');
-  process.exit(0);
+  console.log('Data Created.');
 }
 
-seed().catch(console.error);
+create();
