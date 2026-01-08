@@ -23,7 +23,7 @@ async function main() {
   console.log('Role created:', internRole, '\n');
 
   const s3Get = await createAccess('s3:GetObject');
-  console.log('✅ Access created:', s3Get, '\n');
+  console.log('Access created:', s3Get, '\n');
 
   await assignAccessToRole(internRole.id, s3Get.id);
 
@@ -40,7 +40,7 @@ async function main() {
 
   permissions = await getUserPermissions(user.id);
   console.log(
-    '✅ Effective permissions:',
+    'Effective permissions:',
     permissions.map((p) => p.permission),
     '\n'
   );
